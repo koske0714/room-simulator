@@ -119,7 +119,9 @@ export default function Home() {
     setFurnitures((prev) => prev.filter((f) => f.id !== id));
   };
   const areaPerTatami = 1.62;
-  const totalArea = tatami * areaPerTatami;
+  const INNER_RATIO = 0.92; // 内法面積は壁芯面積の92%（差8%）
+  const outerArea = tatami * areaPerTatami; // 壁芯面積
+  const totalArea = outerArea * INNER_RATIO; // 内法面積
   const width = Math.sqrt(totalArea / ratio);
   const height = width * ratio;
 
